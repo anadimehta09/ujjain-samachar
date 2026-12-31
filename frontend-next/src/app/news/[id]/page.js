@@ -3,6 +3,8 @@ import MiniHeader from "@/components/MiniHeader";
 import NewsDetail from "@/components/NewsDetail";
 import { Suspense } from "react";
 
+export const instant = false;
+
 const API = (
   process.env.NEXT_PUBLIC_API_URL ||
   "https://ujjain-samachar.onrender.com"
