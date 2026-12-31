@@ -39,37 +39,38 @@ export async function generateMetadata({ params }) {
     "Latest news from Ujjain, Madhya Pradesh.";
 
   // Video URL ko OG image ke roop mein use nahi karna.
-  const image =
-    news?.type === "video" ? null : news?.media;
-
+ const image =
+  news?.type === "video"
+    ? videoPoster(news?.media_original, 1200)
+    : news?.media;
   return {
     title: `${title} | Ujjain Samachar`,
     description,
 
     openGraph: {
-      title,
-      description,
-      type: "article",
-      url: `https://ujjainsamachar.in/news/${id}`,
-      siteName: "Ujjain Samachar",
-      images: image
-        ? [
-            {
-              url: image,
-              width: 1200,
-              height: 630,
-              alt: title,
-            },
-          ]
-        : [],
-    },
+  title,
+  description,
+  type: "article",
+  url: `https://ujjainsamachar.in/news/${id}`,
+  siteName: "Ujjain Samachar",
+  images: image
+    ? [
+        {
+          url: image,
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ]
+    : [],
+},
 
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: image ? [image] : [],
-    },
+twitter: {
+  card: "summary_large_image",
+  title,
+  description,
+  images: image ? [image] : [],
+},
   };
 }
 
