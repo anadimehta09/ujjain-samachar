@@ -1,6 +1,7 @@
 
 import MiniHeader from "@/components/MiniHeader";
 import NewsDetail from "@/components/NewsDetail";
+import { videoPoster } from "@/lib/media";
 import { Suspense } from "react";
 
 export const instant = false;
